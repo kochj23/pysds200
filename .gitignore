@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+
+# Captures / scratch
+*.wav
+*.raw
+*.iq
+*.log
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+
+# Never commit device credentials or SDRconnect config
+config.json
+*.secret
