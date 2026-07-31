@@ -18,9 +18,16 @@ points you at the receiver's RTSP audio stream.
 
 ## How it fits together
 
-```
-[ SDS200 ] --(Ethernet, UDP:50536 commands)--> [ pysds200 ]   status: system/dept/TGID/freq
-     '------(Ethernet, RTSP :554 rtsp://<ip>/au:scanner.au)--> [ ffmpeg / your pipeline ]   audio
+```mermaid
+flowchart LR
+    SDS["Uniden SDS200<br/>P25 trunk-tracking scanner"]
+    LIB["pysds200<br/>Scanner client"]
+    FF["ffmpeg / RTSP client"]
+    APP["your pipeline<br/>logging · speech-to-text · mapping"]
+    SDS -- "UDP:50536 GSI/PSI<br/>system · dept · TGID · freq" --> LIB
+    SDS -- "RTSP :554 · G.711 μ-law 8kHz<br/>rtsp://ip/au:scanner.au" --> FF
+    LIB -- "ScannerInfo snapshots" --> APP
+    FF -- "audio" --> APP
 ```
 
 Put the scanner on the network with a static IP. `pysds200` polls its status
